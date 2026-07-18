@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why Logistics is India's Most Lucrative Career Bet in 2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg: #0c0f0a;
+            --bg-elevated: #141a12;
+            --card: #1a2218;
+            --card-hover: #212d1e;
+            --border: #2a3a26;
+            --fg: #e8efe5;
+            --fg-muted: #8fa88a;
+            --accent: #d4a017;
+            --accent-glow: rgba(212, 160, 23, 0.15);
+            --teal: #2ec4a2;
+            --teal-glow: rgba(46, 196, 162, 0.12);
+            --red: #e85d4a;
+            --orange: #e8944a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--fg);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* Ambient background */
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .ambient-bg .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.3;
+            animation: blobFloat 20s ease-in-out infinite alternate;
+        }
+        .ambient-bg .blob:nth-child(1) {
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+            top: -200px; left: -100px;
+        }
+        .ambient-bg .blob:nth-child(2) {
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, var(--teal) 0%, transparent 70%);
+            bottom: -150px; right: -100px;
+            animation-delay: -7s;
+        }
+        .ambient-bg .blob:nth-child(3) {
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, #1a5c3a 0%, transparent 70%);
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: -14s;
+        }
+
+        @keyframes blobFloat {
+            0% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -40px) scale(1.05); }
+            66% { transform: translate(-20px, 30px) scale(0.95); }
+            100% { transform: translate(10px, -20px) scale(1.02); }
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Noise overlay */
+        .noise-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            background-size: 200px 200px;
+        }
+
+        /* Scroll animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Counter animation */
+        .counter-value {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Card styles */
+        .stat-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px 24px;
+            transition: all 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--teal));
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+        .stat-card:hover {
+            background: var(--card-hover);
+            border-color: rgba(212, 160, 23, 0.3);
+            transform: translateY(-4px);
+        }
+        .stat-card:hover::before { opacity: 1; }
+
+        /* Dashboard panel */
+        .dashboard-panel {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 32px;
+            position: relative;
+        }
+
+        /* Progress bars */
+        .progress-bar-track {
+            background: rgba(255,255,255,0.06);
+            border-radius: 100px;
+            height: 10px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            border-radius: 100px;
+            width: 0%;
+            transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Tag pill */
+        .tag-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 500;
+            border: 1px solid var(--border);
+            background: var(--bg-elevated);
+            color: var(--fg-muted);
+            transition: all 0.3s ease;
+        }
+        .tag-pill:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-glow);
+        }
+
+        /* Hero floating elements */
+        .float-icon {
+            position: absolute;
+            color: var(--fg-muted);
+            opacity: 0.08;
+            animation: iconFloat 15s ease-in-out infinite;
+        }
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        /* Glowing accent text */
+        .glow-text {
+            color: var(--accent);
+            text-shadow: 0 0 40px rgba(212, 160, 23, 0.3);
+        }
+
+        /* Section divider */
+        .section-divider {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--teal));
+            border-radius: 100px;
+        }
+
+        /* Career card */
+        .career-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.35s ease;
+            cursor: default;
+        }
+        .career-card:hover {
+            border-color: var(--teal);
+            background: var(--card-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(46, 196, 162, 0.08);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 100px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--fg-muted); }
+
+        /* Pulse dot */
+        .pulse-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--teal);
+            position: relative;
+        }
+        .pulse-dot::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: var(--teal);
+            opacity: 0.4;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.4; }
+            50% { transform: scale(1.8); opacity: 0; }
+        }
+
+        /* Timeline */
+        .timeline-line {
+            position: absolute;
+            left: 19px;
+            top: 40px;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent), var(--teal), transparent);
+        }
+        .timeline-dot {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 14px;
+            font-weight: 700;
+            z-index: 1;
+        }
+
+        /* Chart containers */
+        .chart-container {
+            position: relative;
+            width: 100%;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .dashboard-panel { padding: 20px 16px; }
+            .stat-card { padding: 20px 16px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal { opacity: 1; transform: none; transition: none; }
+            .ambient-bg .blob { animation: none; }
+            .float-icon { animation: none; }
+            .pulse-dot::after { animation: none; }
+            .progress-bar-fill { transition: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Ambient Background -->
+<div class="ambient-bg" aria-hidden="true">
+    <div class="blob"></div>
+    <div class="blob"></div>
+    <div class="blob"></div>
+</div>
+<div class="noise-overlay" aria-hidden="true"></div>
+
+<div class="content-wrapper">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 backdrop-blur-xl border-b" style="background: rgba(12,15,10,0.8); border-color: var(--border);">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background: var(--accent);">
+                    <i class="fas fa-route text-sm" style="color: var(--bg);"></i>
+                </div>
+                <span class="font-semibold text-sm tracking-wide" style="font-family: 'Space Grotesk', sans-serif;">LOGISTICS INSIGHTS</span>
+            </div>
+            <div class="hidden md:flex items-center gap-8 text-sm" style="color: var(--fg-muted);">
+                <a href="#market" class="hover:text-white transition-colors">Market Data</a>
+                <a href="#careers" class="hover:text-white transition-colors">Career Paths</a>
+                <a href="#salaries" class="hover:text-white transition-colors">Salaries</a>
+                <a href="#future" class="hover:text-white transition-colors">Future Outlook</a>
+            </div>
+            <div class="flex items-center gap-2">
+                <div class="pulse-dot"></div>
+                <span class="text-xs font-medium" style="color: var(--teal);">Live Data 2025</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="relative min-h-[90vh] flex items-center overflow-hidden">
+        <!-- Floating icons -->
+        <i class="float-icon fas fa-ship text-6xl" style="top: 15%; left: 8%; animation-delay: -3s;"></i>
+        <i class="float-icon fas fa-plane text-5xl" style="top: 25%; right: 12%; animation-delay: -7s;"></i>
+        <i class="float-icon fas fa-truck text-7xl" style="bottom: 20%; left: 15%; animation-delay: -11s;"></i>
+        <i class="float-icon fas fa-warehouse text-5xl" style="bottom: 30%; right: 8%; animation-delay: -5s;"></i>
+        <i class="float-icon fas fa-train text-4xl" style="top: 60%; left: 5%; animation-delay: -9s;"></i>
+
+        <div class="max-w-6xl mx-auto px-6 py-20 relative z-10">
+            <div class="max-w-3xl">
+                <div class="flex items-center gap-3 mb-8">
+                    <span class="tag-pill">
+                        <i class="fas fa-chart-line text-xs" style="color: var(--teal);"></i>
+                        India's Fastest Growing Sector
+                    </span>
+                    <span class="tag-pill">
+                        <i class="fas fa-fire text-xs" style="color: var(--red);"></i>
+                        2025 Edition
+                    </span>
+                </div>
+
+                <h1 class="text-5xl md:text-7xl font-bold leading-[1.05] mb-6" style="font-family: 'Space Grotesk', sans-serif;">
+                    Why Logistics is India's
+                    <span class="glow-text"> Most Lucrative</span>
+                    Career Bet
+                </h1>
+
+                <p class="text-lg md:text-xl leading-relaxed mb-10 max-w-2xl" style="color: var(--fg-muted);">
+                    A data-driven deep dive into a <strong style="color: var(--fg);">$500 billion</strong> industry creating <strong style="color: var(--fg);">22 million jobs</strong>. If you're a student wondering where the real money and opportunity are — look no further than supply chains.
+                </p>
+
+                <div class="flex flex-wrap gap-4 mb-16">
+                    <a href="#market" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-sm transition-all hover:scale-105" style="background: var(--accent); color: var(--bg);">
+                        Explore the Data <i class="fas fa-arrow-down text-xs"></i>
+                    </a>
+                    <a href="#careers" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-sm border transition-all hover:scale-105" style="border-color: var(--border); color: var(--fg-muted);">
+                        View Career Paths <i class="fas fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Hero mini stats -->
+                <div class="flex flex-wrap gap-8">
+                    <div>
+                        <div class="text-3xl md:text-4xl font-bold counter-value" data-target="250" data-suffix="B$" style="font-family: 'Space Grotesk'; color: var(--accent);">0</div>
+                        <div class="text-xs mt-1" style="color: var(--fg-muted);">Market Size (2024)</div>
+                    </div>
+                    <div style="width: 1px; background: var(--border);"></div>
+                    <div>
+                        <div class="text-3xl md:text-4xl font-bold counter-value" data-target="500" data-suffix="B$" style="font-family: 'Space Grotesk'; color: var(--teal);">0</div>
+                        <div class="text-xs mt-1" style="color: var(--fg-muted);">Projected by 2030</div>
+                    </div>
+                    <div style="width: 1px; background: var(--border);"></div>
+                    <div>
+                        <div class="text-3xl md:text-4xl font-bold counter-value" data-target="22" data-suffix="M+" style="font-family: 'Space Grotesk'; color: var(--fg);">0</div>
+                        <div class="text-xs mt-1" style="color: var(--fg-muted);">Jobs Created</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECTION: MARKET OVERVIEW DASHBOARD -->
+    <section id="market" class="py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="reveal">
+                <div class="section-divider mb-6"></div>
+                <h2 class="text-3xl md:text-4xl font-bold mb-3" style="font-family: 'Space Grotesk';">The Numbers Don't Lie</h2>
+                <p class="text-base mb-12 max-w-xl" style="color: var(--fg-muted);">India's logistics sector is undergoing a structural transformation. Here's what the data tells us.</p>
+            </div>
+
+            <!-- Stat Cards Row -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10 reveal">
+                <div class="stat-card">
+                    <div class="text-xs font-medium mb-3" style="color: var(--fg-muted);">
+                        <i class="fas fa-globe-asia mr-1" style="color: var(--accent);"></i> Market Size 2024
+                    </div>
+                    <div class="text-2xl md:text-3xl font-bold counter-value" data-target="250" data-suffix="B" style="font-family: 'Space Grotesk';">$0</div>
+                    <div class="text-xs mt-2" style="color: var(--teal);">
+                        <i class="fas fa-arrow-up text-[10px]"></i> 2x by 2030
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="text-xs font-medium mb-3" style="color: var(--fg-muted);">
+                        <i class="fas fa-percentage mr-1" style="color: var(--accent);"></i> Logistics Cost / GDP
+                    </div>
+                    <div class="text-2xl md:text-3xl font-bold" style="font-family: 'Space Grotesk';">14% <span class="text-sm font-normal" style="color: var(--fg-muted);">→ 8%</span></div>
+                    <div class="text-xs mt-2" style="color: var(--teal);">
+                        <i class="fas fa-arrow-down text-[10px]"></i> NLP 2022 target
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="text-xs font-medium mb-3" style="color: var(--fg-muted);">
+                        <i class="fas fa-users mr-1" style="color: var(--accent);"></i> Workforce Size
+                    </div>
+                    <div class="text-2xl md:text-3xl font-bold counter-value" data-target="22" data-suffix="M+" style="font-family: 'Space Grotesk';">0</div>
+                    <div class="text-xs mt-2" style="color: var(--teal);">
+                        <i class="fas fa-arrow-up text-[10px]"></i> 2nd largest employer
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="text-xs font-medium mb-3" style="color: var(--fg-muted);">
+                        <i class="fas fa-chart-line mr-1" style="color: var(--accent);"></i> CAGR Growth
+                    </div>
+                    <div class="text-2xl md:text-3xl font-bold" style="font-family: 'Space Grotesk'; color: var(--teal);">10.7%</div>
+                    <div class="text-xs mt-2" style="color: var(--fg-muted);">
+                        2024–2030 estimate
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Dashboard -->
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Chart 1: Market Growth -->
+                <div class="dashboard-panel reveal">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h3 class="text-lg font-semibold" style="font-family: 'Space Grotesk';">Market Size Trajectory</h3>
+                            <p class="text-xs mt-1" style="color: var(--fg-muted);">India logistics market value (USD Billion)</p>
+                        </div>
+                        <span class="tag-pill text-xs">
+                            <i class="fas fa-expand text-[10px]"></i> 2018–2030E
+                        </span>
+                    </div>
+                    <div class="chart-container" style="height: 280px;">
+                        <canvas id="marketChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Chart 2: Segment Breakdown -->
+                <div class="dashboard-panel reveal">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h3 class="text-lg font-semibold" style="font-family: 'Space Grotesk';">Revenue by Segment</h3>
+                            <p class="text-xs mt-1" style="color: var(--fg-muted);">Where the $250B comes from (2024)</p>
+                        </div>
+                        <span class="tag-pill text-xs">
+                            <i class="fas fa-pie-chart text-[10px]"></i> Breakdown
+                        </span>
+                    </div>
+                    <div class="chart-container" style="height: 280px;">
+                        <canvas id="segmentChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Investment Dashboard -->
+            <div class="dashboard-panel mt-6 reveal">
+                <div class="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4">
+                    <div>
+                        <h3 class="text-lg font-semibold" style="font-family: 'Space Grotesk';">Government Infrastructure Investment Pipeline</h3>
+                        <p class="text-xs mt-1" style="color: var(--fg-muted);">PM GatiShakti National Master Plan — Allocations by mode</p>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-2xl font-bold" style="font-family: 'Space Grotesk'; color: var(--accent);">₹111 Lakh Crore</div>
+                        <div class="text-xs" style="color: var(--fg-muted);">Total investment by 2025</div>
+                    </div>
+                </div>
+                <div class="space-y-5" id="investmentBars">
+                    <div class="investment-bar-item">
+                        <div class="flex justify-between text-sm mb-2">
+                            <span><i class="fas fa-road mr-2" style="color: var(--accent);"></i>Roads & Highways</span>
+                            <span class="font-semibold" style="font-family: 'Space Grotesk';">₹19.6L Cr</span>
+                        </div>
+                        <div class="progress-bar-track">
+                            <div class="progress-bar-fill" data-width="82%" style="background: linear-gradient(90deg, var(--accent), var(--orange));"></div>
+                        </div>
+                    </div>
+                    <div class="investment-bar-item">
+                        <div class="flex justify-between text-sm mb-2">
+                            <span><i class="fas fa-train mr-2" style="color: var(--teal);"></i>Railways</span>
+                            <span class="font-semibold" style="font-family: 'Space Grotesk';">₹13.7L Cr</span>
+                        </div>
+                        <div class="progress-bar-track">
+                            <div class="progress-bar-fill" data-width="57%" style="background: linear-gradient(90deg, var(--teal), #1a9e7e);"></div>
+                        </div>
+                    </div>
+                    <div class="investment-bar-item">
+                        <div class="flex justify-between text-sm mb-2">
+                            <span><i class="fas fa-ship mr-2" style="color: #6ea8d9;"></i>Ports & Shipping</span>
+                            <span class="font-semibold" style="font-family: 'Space Grotesk';">₹3.2L Cr</span>
+                        </div>
+                        <div class="progress-bar-track">
+                            <div class="progress-bar-fill" data-width="22%" style="background: linear-gradient(90deg, #6ea8d9, #3d7bb5);"></div>
+                        </div>
+                    </div>
+                    <div class="investment-bar-item">
+                        <div class="flex justify-between text-sm mb-2">
+                            <span><i class="fas fa-plane mr-2" style="color: var(--red);"></i>Airports & Aviation</span>
+                            <span class="font-semibold" style="font-family: 'Space Grotesk';">₹1.3L Cr</span>
+                        </div>
+                        <div class="progress-bar-track">
+                            <div class="progress-bar-fill" data-width="12%" style="background: linear-gradient(90deg, var(--red), #c44a3a);"></div>
+                        </div>
+                    </div>
+                    <div class="investment-bar-item">
+                        <div class="flex justify-between text-sm mb-2">
+                            <span><i class="fas fa-warehouse mr-2" style="color: #c9a0dc;"></i>Warehousing & Logistics Parks</span>
+                            <span class="font-semibold" style="font-family: 'Space Grotesk';">₹2.5L Cr</span>
+                        </div>
+                        <div class="progress-bar-track">
+                            <div class="progress-bar-fill" data-width="18%" style="background: linear-gradient(90deg, #c9a0dc, #8e6aa0);"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: WHY LOGISTICS -->
+    <section class="py-24 px-6" style="background: linear-gradient(180deg, transparent, rgba(46,196,162,0.03), transparent);">
+        <div class="max-w-6xl mx-auto">
+            <div class="reveal">
+                <div class="section-divider mb-6"></div>
+                <h2 class="text-3xl md:text-4xl font-bold mb-3" style="font-family: 'Space Grotesk';">7 Reasons Logistics Beats Traditional Careers</h2>
+                <p class="text-base mb-14 max-w-2xl" style="color: var(--fg-muted);">Forget the myth that logistics is just "trucks and warehouses." Here's why India's smartest graduates are choosing supply chains over IT and banking.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Reason 1 -->
+                <div class="stat-card reveal">
+                    <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background: var(--accent-glow); border: 1px solid rgba(212,160,23,0.2);">
+                        <i class="fas fa-rocket text-lg" style="color: var(--accent);"></i>
+                    </div>
+                    <h4 class="font-semibold text-base mb-2" style="font-family: 'Space Grotesk';">Exponential Growth Trajectory</h4>
+                    <p class="text-sm leading-relaxed" style="color: var(--fg-muted);">India's logistics market is growing at 10.7% CAGR — faster than IT (8%), BFSI (7%), and manufacturing (6%). The sector is literally doubling every 7 years.</p>
+                </div>
+                <!-- Reason 2 -->
+                <div class="stat-card reveal">
+                    <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background: var(--teal-glow); border: 1px solid rgba(46,196,162,0.2);">
+                        <i class="fas fa-money-bill-trend-up text-lg" style="color: var(--teal);"></i>
+                    </div>
+                    <h4 class="font-semibold text-base mb-2" style="font-family: 'Space Grotesk';">Salary Growth Outpaces IT</h4>
+                    <p class="text-sm leading-relaxed" style="color: var(--fg-muted);">Entry-level supply chain analysts earn ₹5–8 LPA, but senior logistics managers command ₹25–45 LPA — comparable to senior IT roles, with far less competition for top positions.</p>
+                </div>
+                <!-- Reason 3 -->
+                <div class="stat-card reveal">
+                    <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background: rgba(232,93,74,0.1); border: 1px solid rgba(232,93,74,0.2);">
+                        <i class="fas fa-briefcase text-lg" style="color: var(--red);"></i>
+                    </div>
+                    <h4 class="font-semibold text-base mb-2" style="font-family: 'Space Grotesk';">Massive Talent Deficit</h4>
+                    <p class="text-sm leading-relaxed" style="color: var(--fg-muted);">India needs 3.5 million trained logistics professionals by 2027. Current supply? Less than 30%. This means less competition, faster promotions, and stronger bargaining power for freshers.</p>
+                </div>
+                <!-- Reason 4 -->
+                <div class="stat-card reveal">
+                    <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background: rgba(232,148,74,0.1); border: 1px solid rgba(232,148,74,0.2);">
+                        <i class="fas fa-microchip text-lg" style="color: var(--orange);"></i>
+                    </div>
+                    <h4 class="font-semibold text-base mb-2" style="font-family: 'Space Grotesk';">Tech-Driven, Not Labor-Heavy</h4>
+                    <p class="text-sm leading-relaxed" style="color: var(--fg-muted);">AI route optimization, IoT tracking, blockchain for cargo, drone deliveries — logistics is becoming one of the most tech-intensive sectors. You'll work with cutting-edge tools daily.</p>
+                </div>
+                <!-- Reason 5 -->
+                <div class="stat-card reveal">
+                    <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background: rgba(110,168,217,0.1); border: 1px solid rgba(110,168,217,0.2);">
+                        <i class="fas fa-globe text-lg" style="color: #6ea8d9;"></i>
+                    </div>
+                    <h4 class="font-semibold text-base mb-2" style="font-family: 'Space Grotesk';">Global Career Mobility</h4>
+                    <p class="text-sm leading-relaxed" style="color: var(--fg-muted);">Supply chain skills are universally in demand. Work in Singapore, Dubai, Rotterdam, or Shanghai. Indian logistics professionals are being recruited globally at premium salaries.</p>
+                </div>
+                <!-- Reason 6 -->
+                <div class="stat-card reveal">
+                    <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background: rgba(201,160,220,0.1); border: 1px solid rgba(201,160,220,0.2);">
+                        <i class="fas fa-landmark text-lg" style="color: #c9a0dc;"></i>
+                    </div>
+                    <h4 class="font-semibold text-base mb-2" style="font-family: 'Space Grotesk';">Government Backing Like Never Before</h4>
+                    <p class="text-sm leading-relaxed" style="color: var(--fg-muted);">PM GatiShakti, National Logistics Policy, 100% FDI in logistics parks, PLI scheme for manufacturing — the government is treating logistics as a national priority, not just another industry.</p>
+                </div>
+            </div>
+
+            <!-- Bonus reason full-width -->
+            <div class="stat-card mt-5 reveal" style="border-color: rgba(212,160,23,0.3); background: linear-gradient(135deg, var(--card), rgba(212,160,23,0.05));">
+                <div class="flex flex-col md:flex-row md:items-center gap-6">
+                    <div class="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0" style="background: var(--accent); color: var(--bg);">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="font-semibold text-lg mb-1" style="font-family: 'Space Grotesk';">The E-Commerce Tsunami is Your Tailwind</h4>
+                        <p class="text-sm leading-relaxed" style="color: var(--fg-muted);">
+                            India's e-commerce market is projected to hit <strong style="color: var(--fg);">$200 billion by 2026</strong> (from $75B in 2022). Every order needs warehousing, last-mile delivery, reverse logistics, and supply chain orchestration. Quick commerce alone (Blinkit, Zepto, Instamart) has created 200,000+ new logistics jobs in 2 years.
+                        </p>
+                    </div>
+                    <div class="text-right flex-shrink-0">
+                        <div class="text-3xl font-bold" style="font-family: 'Space Grotesk'; color: var(--accent);">200B</div>
+                        <div class="text-xs" style="color: var(--fg-muted);">E-com by 2026</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: CAREER PATHS -->
+    <section id="careers" class="py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="reveal">
+                <div class="section-divider mb-6"></div>
+                <h2 class="text-3xl md:text-4xl font-bold mb-3" style="font-family: 'Space Grotesk';">Career Paths That Actually Pay</h2>
+                <p class="text-base mb-12 max-w-2xl" style="color: var(--fg-muted);">Logistics isn't one job — it's an ecosystem of high-paying roles. Here are the top career tracks with real salary data from Naukri, LinkedIn, and Indeed India (2024–25).</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-5">
+                <div class="career-card reveal">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background: var(--accent-glow); border: 1px solid rgba(212,160,23,0.2);">
+                                <i class="fas fa-brain" style="color: var(--accent);"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm" style="font-family: 'Space Grotesk';">Supply Chain Analyst</h4>
+                                <p class="text-xs" style="color: var(--fg-muted);">Data + Strategy</p>
+                            </div>
+                        </div>
+                        <span class="text-xs px-2 py-1 rounded-md font-medium" style="background: var(--teal-glow); color: var(--teal);">Hot</span>
+                    </div>
+                    <div class="flex items-center gap-4 mb-3">
+                        <div>
+                            <div class="text-xs" style="color: var(--fg-muted);">Entry</div>
+                            <div class="font-semibold text-sm" style="font-family: 'Space Grotesk';">₹5–8 LPA</div>
+                        </div>
+                        <i class="fas fa-arrow-right text-[10px]" style="color: var(--fg-muted);"></i>
+                        <div>
+                            <div class="text-xs" style="color: var(--fg-muted);">Mid</div>
+                            <div class="font-semibold text-sm" style="font-family: 'Space Grotesk';">₹12–18 LPA</div>
+                        </div>
+                        <i class="fas fa-arrow-right text-[10px]" style="color: var(--fg-muted);"></i>
+                        <div>
+                            <div class="text-xs" style="color: var(--fg-muted);">Senior</div>
+                            <div class="font-semibold text-sm" style="font-family: 'Space Grotesk'; color: var(--accent);">₹25–40 LPA</div>
+                        </div>
+                    </div>
+                    <p class="text-xs leading-relaxed" style="color: var(--fg-muted);">Demand forecasting, network optimization, inventory analytics. Top employers: Amazon, Flipkart, McKinsey, Deloitte.</p>
+                </div>
+
+                <div class="career-card reveal">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background: var(--teal-glow); border: 1px solid rgba(46,196,162,0.2);">
+                                <i class="fas fa-robot" style="color: var(--teal);"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm" style="font-family: 'Space Grotesk';">Logistics Tech Engineer</h4>
+                                <p class="text-xs" style="color: var(--fg-muted);">AI / IoT / Automation</p>
+                            </div>
+                        </div>
+                        <span class="text-xs px-2 py-1 rounded-md font-medium" style="background: rgba(232,93,74,0.1); color: var(--red);">Hottest</span>
+                    </div>
+                    <div class="flex items-center gap-4 mb-3">
+                        <div>
+                            <div class="text-xs" style="color: var(--fg-muted);">Entry</div>
+                            <div class="font-semibold text-sm" style="font-family: 'Space Grotesk';">₹8–12 LPA</div>
+                        </div>
+                        <i class="fas fa-arrow-right text-[10px]" style="color: var(--fg-muted);"></i>
+                        <div>
+                            <div class="text-xs" style="color: var(--fg-muted);">Mid</div>
+                            <div class="font-semibold text-sm" style="font-family: 'Space Grotesk';">₹18–28 LPA</div>
+                        </div>
+                        <i class="fas fa-arrow-right text-[10px]" style="color: var(--fg-muted);"></i>
+                        <div>
+                            <div class="text-xs" style="color: var(--fg-muted);">Senior</div>
+                            <div class="font-semibold text-sm" style="font-family: 'Space Grotesk'; color: var(--accent);">₹35–55 LPA</div>
+                        </div>
+                    </div>
+                    <p class="text-xs leading-relaxed" style="color: var(--fg-muted);">Building WMS, TMS, route optimization engines, warehouse robotics. Top employers: Locus, BlackBuck, Rivigo, Blue Yonder.</p>
+                </div>
+
+                <div class="career-card reveal">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background: rgba(232,148,74,0.1); border: 1px solid rgba(232,148,74,0.2);">
+                                <i class="fas fa-truck-fast" style="color: var(--orange);"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm" style="font-family: 'Space Grotesk';">Last-Mile Operations Manager</h4>
+                                <p class="text-xs" style="color: var(--fg-muted);">Quick Commerce / E-com</p>
+                            </div>
+                        </div>
+                        <span class="text-xs px-2 py-1 rounded-md font-medium" style="background: var(--teal-glow); color: var(--teal);">Hot</span>
+                    </div>
+                    <div class="flex items-center gap-4 mb-3">
+                        <div>
+                            <div class="text-xs" style="color: var(--fg-muted);">Entry</div>
+                            <div class="font-semibold text-sm" style="font-family: 'Space Grotesk';">₹4–6 LPA</div>
+                        </div>
+                        <i class="fas fa-arrow-right text-[10px]" style="color: var(--fg-muted);"></i>
+                        <div>
+                            <div class="text-xs" style="color: var(--fg-muted);">Mid</div>
+                            <div class="font-semibold text-sm" style="font-family: 'Space Grotesk';">₹10–16 LPA</div>
+                        </div>
+                        <i class="fas fa-arrow-right text-[10px]" style="color: var(--fg-muted);"></i>
+                        <div>
+                            <div class="text-xs" style="color: var(--fg-muted);">Senior</div>
+                            <div class="font-semibold text-sm" style="font-family: 'Space Grotesk'; color: var(--accent);">₹20–35 LPA</div>
+                        </div>
+                    </div>
+                    <p class="text-xs leading-relaxed" style="color: var(--fg-muted);">Hub management, delivery fleet optimization, dark store operations. Top employers: Zepto, Blinkit, Swiggy Instamart, BigBasket.</p>
+                </div>
+
+                <div class="career-card reveal">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background: rgba(110,168,217,0.1); border: 1px solid rgba(110,168,217,0.2);">
+                                <i class="fas fa-ship" style="color: #6ea8d9;"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm" style="font-family: 'Space Grotesk';">International Freight Manager</h4>
+                                <p class="text-xs" style="color: var(--fg-muted);">Export / Import / Customs</p>
+                            </div>
+                        </div>
+                        <span class="text-xs px-2 py-1 rounded-md font-medium" style="background: rgba(110,168,217,0.1); color: #6ea8d9;">Stable</span>
+                    </div>
+                    <div class="flex items-center gap-4 mb-3">
+                        <div>
+                            <div class="text-xs" style="color: var(--fg-muted);">Entry</div>
+                            <div class="font-semibold text-sm" style="font-family: 'Space Grotesk';">₹4–7 LPA</div>
+                        </div>
+                        <i class="fas fa-arrow-right text-[10px]" style="color: var(--fg-muted);"></i>
+                        <div>
+                            <div class="text-xs" style="color: var(--fg-muted);">Mid</div>
+                            <div class="font-semibold text-sm" style="font-family: 'Space Grotesk';">₹10–18 LPA</div>
+                        </div>
+                        <i class="fas fa-arrow-right text-[10px]" style="color: var(--fg-muted);"></i>
+                        <div>
+                            <div class="text-xs" style="color: var(--fg-muted);">Senior</div>
+                            <div class="font-semibold text-sm" style="font-family: 'Space Grotesk'; color: var(--accent);">₹22–40 LPA</div>
+                        </div>
+                    </div>
+                    <p class="text-xs leading-relaxed" style="color: var(--fg-muted);">Ocean/air freight management, customs compliance, global trade coordination. Top employers: Maersk, DHL, Kuehne+Nagel, DB Schenker.</p>
+                </div>
+
+                <div class="career-card reveal">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background: rgba(201,160,220,0.1); border: 1px solid rgba(201,160,220,0.2);">
+                                <i class="fas fa-warehouse" style="color: #c9a0dc;"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm" style="font-family: 'Space Grotesk';">Warehouse & Fulfillment Lead</h4>
+                                <p class="text-xs" style="color: var(--fg-muted);">WMS / Automation</p>
+                            </div>
+                        </div>
+                        <span class="text-xs px-2 py-1 rounded-md font-medium" style="background: var(--teal-glow); color: var(--teal);">Growing</span>
+                    </div>
+                    <div class="flex items-center gap-4 mb-3">
+                        <div>
+                            <div class="text-xs" style="color: var(--fg-muted);">Entry</div>
+                            <div class="font-semibold text-sm" style="font-family: 'Space Grotesk';">₹3.5–6 LPA</div>
+                        </div>
+                        <i class="fas fa-arrow-right text-[10px]" style="color: var(--fg-muted);"></i>
+                        <div>
+                            <div class="text-xs" style="color: var(--fg-muted);">Mid</div>
+                            <div class="font-semibold text-sm" style="font-family: 'Space Grotesk';">₹8–15 LPA</div>
+                        </div>
+                        <i class="fas fa-arrow-right text-[10px]" style="color: var(--fg-muted);"></i>
+                        <div>
+                            <div class="text-xs" style="color: var(--fg-muted);">Senior</div>
+                            <div class="font-semibold text-sm" style="font-family: 'Space Grotesk'; color: var(--accent);">₹18–30 LPA</div>
+                        </div>
+                    </div>
+                    <p class="text-xs leading-relaxed" style="color: var(--fg-muted);">Automated warehouse design, WMS implementation, robotic picking systems. Top employers: Amazon FC, Flipkart, Reliance Retail, Nykaa.</p>
+                </div>
+
+                <div class="career-card reveal">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background: rgba(232,93,74,0.1); border: 1px solid rgba(232,93,74,0.2);">
+                                <i class="fas fa-handshake" style="color: var(--red);"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm" style="font-family: 'Space Grotesk';">Procurement & Sourcing Specialist</h4>
+                                <p class="text-xs" style="color: var(--fg-muted);">Strategic Sourcing</p>
+                            </div>
+                        </div>
+                        <span class="text-xs px-2 py-1 rounded-md font-medium" style="background: rgba(232,148,74,0.1); color: var(--orange);">In-Demand</span>
+                    </div>
+                    <div class="flex items-center gap-4 mb-3">
+                        <div>
+                            <div class="text-xs" style="color: var(--fg-muted);">Entry</div>
+                            <div class="font-semibold text-sm" style="font-family: 'Space Grotesk';">₹5–8 LPA</div>
+                        </div>
+                        <i class="fas fa-arrow-right text-[10px]" style="color: var(--fg-muted);"></i>
+                        <div>
+                            <div class="text-xs" style="color: var(--fg-muted);">Mid</div>
+                            <div class="font-semibold text-sm" style="font-family: 'Space Grotesk';">₹12–20 LPA</div>
+                        </div>
+                        <i class="fas fa-arrow-right text-[10px]" style="color: var(--fg-muted);"></i>
+                        <div>
+                            <div class="text-xs" style="color: var(--fg-muted);">Senior</div>
+                            <div class="font-semibold text-sm" style="font-family: 'Space Grotesk'; color: var(--accent);">₹25–45 LPA</div>
+                        </div>
+                    </div>
+                    <p class="text-xs leading-relaxed" style="color: var(--fg-muted);">Vendor management, contract negotiation, global sourcing strategy. Top employers: Tata Group, Reliance, Apple (India), BMW, Siemens.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: SALARY DASHBOARD -->
+    <section id="salaries" class="py-24 px-6" style="background: linear-gradient(180deg, transparent, rgba(212,160,23,0.03), transparent);">
+        <div class="max-w-6xl mx-auto">
+            <div class="reveal">
+                <div class="section-divider mb-6"></div>
+                <h2 class="text-3xl md:text-4xl font-bold mb-3" style="font-family: 'Space Grotesk';">Salary Comparison Dashboard</h2>
+                <p class="text-base mb-12 max-w-2xl" style="color: var(--fg-muted);">How logistics salaries stack up against other popular careers at the 5-year experience mark. Data aggregated from Naukri, AmbitionBox, and Glassdoor India (2024–25).</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Bar chart: Salary comparison -->
+                <div class="dashboard-panel reveal">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h3 class="text-lg font-semibold" style="font-family: 'Space Grotesk';">Mid-Career Salary (5 Yrs Exp)</h3>
+                            <p class="text-xs mt-1" style="color: var(--fg-muted);">Average annual CTC in Lakhs</p>
+                        </div>
+                    </div>
+                    <div class="chart-container" style="height: 320px;">
+                        <canvas id="salaryChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Radar chart: Skill demand -->
+                <div class="dashboard-panel reveal">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h3 class="text-lg font-semibold" style="font-family: 'Space Grotesk';">Skill Demand Index</h3>
+                            <p class="text-xs mt-1" style="color: var(--fg-muted);">What employers actually pay for (0–100 score)</p>
+                        </div>
+                    </div>
+                    <div class="chart-container" style="height: 320px;">
+                        <canvas id="skillChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Salary growth timeline -->
+            <div class="dashboard-panel mt-6 reveal">
+                <div class="mb-6">
+                    <h3 class="text-lg font-semibold" style="font-family: 'Space Grotesk';">Salary Growth: Logistics vs IT vs BFSI</h3>
+                    <p class="text-xs mt-1" style="color: var(--fg-muted);">Average CTC trajectory over career span (in Lakhs per annum)</p>
+                </div>
+                <div class="chart-container" style="height: 300px;">
+                    <canvas id="salaryGrowthChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: GOVERNMENT INITIATIVES TIMELINE -->
+    <section class="py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="reveal">
+                <div class="section-divider mb-6"></div>
+                <h2 class="text-3xl md:text-4xl font-bold mb-3" style="font-family: 'Space Grotesk';">Government Push: Unprecedented Tailwinds</h2>
+                <p class="text-base mb-14 max-w-2xl" style="color: var(--fg-muted);">India's logistics transformation isn't organic — it's engineered by policy. Here's the timeline of game-changing government moves.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="relative reveal">
+                    <div class="timeline-line"></div>
+
+                    <div class="flex gap-5 mb-10">
+                        <div class="timeline-dot" style="background: var(--accent); color: var(--bg);">21</div>
+                        <div>
+                            <h4 class="font-semibold text-sm mb-1" style="font-family: 'Space Grotesk';">PM GatiShakti Launched</h4>
+                            <p class="text-xs" style="color: var(--fg-muted);">₹111 lakh crore National Master Plan integrating 16 ministries. Multi-modal connectivity mapping of entire India.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-5 mb-10">
+                        <div class="timeline-dot" style="background: var(--teal); color: var(--bg);">22</div>
+                        <div>
+                            <h4 class="font-semibold text-sm mb-1" style="font-family: 'Space Grotesk';">National Logistics Policy</h4>
+                            <p class="text-xs" style="color: var(--fg-muted);">Target: Reduce logistics cost from 14% to 8% of GDP. Create 10M+ jobs. Unified Logistics Interface Platform (ULIP) launched.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-5 mb-10">
+                        <div class="timeline-dot" style="background: var(--orange); color: var(--bg);">23</div>
+                        <div>
+                            <h4 class="font-semibold text-sm mb-1" style="font-family: 'Space Grotesk';">100% FDI in Logistics Parks</h4>
+                            <p class="text-xs" style="color: var(--fg-muted);">Automatic route FDI permitted. Global players like DHL, XPO, GXO accelerate India entry. 35+ mega logistics parks sanctioned.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-5">
+                        <div class="timeline-dot" style="background: #6ea8d9; color: var(--bg);">24</div>
+                        <div>
+                            <h4 class="font-semibold text-sm mb-1" style="font-family: 'Space Grotesk';"> Bharatmala Pariyojana Phase 2</h4>
+                            <p class="text-xs" style="color: var(--fg-muted);">₹3 lakh crore for 12,000 km of highways. Dedicated freight corridors fully operational. Eastern & Western DFC reducing transit time by 40%.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Impact metrics -->
+                <div class="space-y-4 reveal">
+                    <div class="stat-card">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="text-xs mb-1" style="color: var(--fg-muted);">Logistics Performance Index (World Bank)</div>
+                                <div class="text-sm font-medium">India's Global Rank</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-2xl font-bold" style="font-family: 'Space Grotesk';">
+                                    <span style="color: var(--fg-muted); text-decoration: line-through;">38</span>
+                                    <i class="fas fa-arrow-right text-xs mx-2" style="color: var(--teal);"></i>
+                                    <span style="color: var(--teal);">22</span>
+                                </div>
+                                <div class="text-xs" style="color: var(--fg-muted);">Jumped 16 places</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="text-xs mb-1" style="color: var(--fg-muted);">Dedicated Freight Corridor</div>
+                                <div class="text-sm font-medium">Transit Time Reduction</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-2xl font-bold" style="font-family: 'Space Grotesk'; color: var(--accent);">40%</div>
+                                <div class="text-xs" style="color: var(--fg-muted);">Faster freight movement</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="text-xs mb-1" style="color: var(--fg-muted);">Mega Logistics Parks</div>
+                                <div class="text-sm font-medium">Sanctioned Under NLP</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-2xl font-bold" style="font-family: 'Space Grotesk'; color: var(--teal);">35+</div>
+                                <div class="text-xs" style="color: var(--fg-muted);">Across key corridors</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="text-xs mb-1" style="color: var(--fg-muted);">PM GatiShakti Integration</div>
+                                <div class="text-sm font-medium">Ministries Connected</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-2xl font-bold" style="font-family: 'Space Grotesk'; color: var(--orange);">16</div>
+                                <div class="text-xs" style="color: var(--fg-muted);">Unified planning</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="text-xs mb-1" style="color: var(--fg-muted);">ULIP Platform</div>
+                                <div class="text-sm font-medium">Data Systems Integrated</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-2xl font-bold" style="font-family: 'Space Grotesk'; color: #6ea8d9;">30+</div>
+                                <div class="text-xs" style="color: var(--fg-muted);">Real-time logistics data</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: FUTURE OUTLOOK -->
+    <section id="future" class="py-24 px-6" style="background: linear-gradient(180deg, transparent, rgba(46,196,162,0.04), transparent);">
+        <div class="max-w-6xl mx-auto">
+            <div class="reveal">
+                <div class="section-divider mb-6"></div>
+                <h2 class="text-3xl md:text-4xl font-bold mb-3" style="font-family: 'Space Grotesk';">The 2030 Outlook: What's Coming</h2>
+                <p class="text-base mb-12 max-w-2xl" style="color: var(--fg-muted);">These aren't predictions — they're visible trends already in motion. Here's what the logistics landscape will look like when current students hit their career peak.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-5 mb-10">
+                <div class="stat-card reveal text-center">
+                    <div class="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5" style="background: var(--accent-glow); border: 1px solid rgba(212,160,23,0.2);">
+                        <i class="fas fa-drone text-2xl" style="color: var(--accent);"></i>
+                    </div>
+                    <h4 class="font-semibold mb-2" style="font-family: 'Space Grotesk';">Drone Deliveries at Scale</h4>
+                    <p class="text-sm" style="color: var(--fg-muted);">India's drone logistics market projected at <strong style="color: var(--fg);">$1.8B by 2030</strong>. DGCA already approved BVLOS operations. 500,000+ drone pilot jobs expected.</p>
+                </div>
+
+                <div class="stat-card reveal text-center">
+                    <div class="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5" style="background: var(--teal-glow); border: 1px solid rgba(46,196,162,0.2);">
+                        <i class="fas fa-robot text-2xl" style="color: var(--teal);"></i>
+                    </div>
+                    <h4 class="font-semibold mb-2" style="font-family: 'Space Grotesk';">Fully Automated Warehouses</h4>
+                    <p class="text-sm" style="color: var(--fg-muted);">Amazon India already runs 15+ fulfillment centers with robotics. By 2030, <strong style="color: var(--fg);">60% of Grade A warehouses</strong> will have some form of automation.</p>
+                </div>
+
+                <div class="stat-card reveal text-center">
+                    <div class="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5" style="background: rgba(232,93,74,0.1); border: 1px solid rgba(232,93,74,0.2);">
+                        <i class="fas fa-leaf text-2xl" style="color: var(--red);"></i>
+                    </div>
+                    <h4 class="font-semibold mb-2" style="font-family: 'Space Grotesk';">Green Logistics Mandate</h4>
+                    <p class="text-sm" style="color: var(--fg-muted);">India targets <strong style="color: var(--fg);">30% electric vehicles in logistics</strong> by 2030. Carbon footprint tracking, green supply chains — entire new career category emerging.</p>
+                </div>
+            </div>
+
+            <!-- Future job creation chart -->
+            <div class="dashboard-panel reveal">
+                <div class="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4">
+                    <div>
+                        <h3 class="text-lg font-semibold" style="font-family: 'Space Grotesk';">Projected Job Creation by Sub-Sector (2025–2030)</h3>
+                        <p class="text-xs mt-1" style="color: var(--fg-muted);">Estimated new positions in thousands. Source: NLP, Skill India, industry estimates</p>
+                    </div>
+                </div>
+                <div class="chart-container" style="height: 300px;">
+                    <canvas id="jobCreationChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: TOP EMPLOYERS -->
+    <section class="py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="reveal">
+                <div class="section-divider mb-6"></div>
+                <h2 class="text-3xl md:text-4xl font-bold mb-3" style="font-family: 'Space Grotesk';">Who's Hiring: India's Top Logistics Employers</h2>
+                <p class="text-base mb-12 max-w-2xl" style="color: var(--fg-muted);">From global giants to homegrown unicorns — these are the companies aggressively recruiting logistics talent in 2025.</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 reveal">
+                <div class="stat-card text-center py-6">
+                    <div class="text-2xl font-bold mb-1" style="font-family: 'Space Grotesk'; color: var(--accent);">Amazon</div>
+                    <div class="text-xs" style="color: var(--fg-muted);">100,000+ logistics workforce in India</div>
+                </div>
+                <div class="stat-card text-center py-6">
+                    <div class="text-2xl font-bold mb-1" style="font-family: 'Space Grotesk'; color: var(--teal);">Flipkart</div>
+                    <div class="text-xs" style="color: var(--fg-muted);">50,000+ supply chain jobs</div>
+                </div>
+                <div class="stat-card text-center py-6">
+                    <div class="text-2xl font-bold mb-1" style="font-family: 'Space Grotesk'; color: var(--orange);">Reliance</div>
+                    <div class="text-xs" style="color: var(--fg-muted);">Largest warehousing network in India</div>
+                </div>
+                <div class="stat-card text-center py-6">
+                    <div class="text-2xl font-bold mb-1" style="font-family: 'Space Grotesk'; color: #6ea8d9;">Maersk</div>
+                    <div class="text-xs" style="color: var(--fg-muted);">Global leader, India HQ in Mumbai</div>
+                </div>
+                <div class="stat-card text-center py-6">
+                    <div class="text-2xl font-bold mb-1" style="font-family: 'Space Grotesk'; color: var(--red);">DHL</div>
+                    <div class="text-xs" style="color: var(--fg-muted);">10,000+ employees across India</div>
+                </div>
+                <div class="stat-card text-center py-6">
+                    <div class="text-2xl font-bold mb-1" style="font-family: 'Space Grotesk'; color: #c9a0dc;">Delhivery</div>
+                    <div class="text-xs" style="color: var(--fg-muted);">Publicly listed, rapid expansion</div>
+                </div>
+                <div class="stat-card text-center py-6">
+                    <div class="text-2xl font-bold mb-1" style="font-family: 'Space Grotesk'; color: var(--accent);">Rivigo</div>
+                    <div class="text-xs" style="color: var(--fg-muted);">AI-first trucking, $1.5B valuation</div>
+                </div>
+                <div class="stat-card text-center py-6">
+                    <div class="text-2xl font-bold mb-1" style="font-family: 'Space Grotesk'; color: var(--teal);">Locus</div>
+                    <div class="text-xs" style="color: var(--fg-muted);">Logistics SaaS unicorn, 200+ clients</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: HOW TO GET STARTED -->
+    <section class="py-24 px-6" style="background: linear-gradient(180deg, transparent, rgba(212,160,23,0.04), transparent);">
+        <div class="max-w-6xl mx-auto">
+            <div class="reveal">
+                <div class="section-divider mb-6"></div>
+                <h2 class="text-3xl md:text-4xl font-bold mb-3" style="font-family: 'Space Grotesk';">Your Action Plan: How to Enter Logistics</h2>
+                <p class="text-base mb-12 max-w-2xl" style="color: var(--fg-muted);">No confusion, no fluff. Here's exactly what a student should do right now to break into this industry.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-5">
+                <div class="stat-card reveal">
+                    <div class="text-xs font-bold mb-4 px-3 py-1 rounded-full inline-block" style="background: var(--accent); color: var(--bg); font-family: 'Space Grotesk';">STEP 1</div>
+                    <h4 class="font-semibold mb-3" style="font-family: 'Space Grotesk';">Pick the Right Education</h4>
+                    <ul class="space-y-2 text-sm" style="color: var(--fg-muted);">
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-[10px] mt-1.5" style="color: var(--teal);"></i> MBA in Supply Chain (IIM, XLRI, SCMHRD, SIBM)</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-[10px] mt-1.5" style="color: var(--teal);"></i> B.Tech + Logistics certification combo</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-[10px] mt-1.5" style="color: var(--teal);"></i> B.Sc in Logistics & Supply Chain (numerous universities)</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-[10px] mt-1.5" style="color: var(--teal);"></i> Online: Coursera (Rutgers), edX (MIT Micromaster)</li>
+                    </ul>
+                </div>
+
+                <div class="stat-card reveal">
+                    <div class="text-xs font-bold mb-4 px-3 py-1 rounded-full inline-block" style="background: var(--teal); color: var(--bg); font-family: 'Space Grotesk';">STEP 2</div>
+                    <h4 class="font-semibold mb-3" style="font-family: 'Space Grotesk';">Build In-Demand Skills</h4>
+                    <ul class="space-y-2 text-sm" style="color: var(--fg-muted);">
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-[10px] mt-1.5" style="color: var(--accent);"></i> Excel + SQL + Power BI (non-negotiable)</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-[10px] mt-1.5" style="color: var(--accent);"></i> Python for supply chain analytics</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-[10px] mt-1.5" style="color: var(--accent);"></i> SAP MM/PP or Oracle SCM module</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-[10px] mt-1.5" style="color: var(--accent);"></i> Understanding of Incoterms, customs, GST</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-[10px] mt-1.5" style="color: var(--accent);"></i> Six Sigma Green Belt (huge differentiator)</li>
+                    </ul>
+                </div>
+
+                <div class="stat-card reveal">
+                    <div class="text-xs font-bold mb-4 px-3 py-1 rounded-full inline-block" style="background: var(--orange); color: var(--bg); font-family: 'Space Grotesk';">STEP 3</div>
+                    <h4 class="font-semibold mb-3" style="font-family: 'Space Grotesk';">Get Experience Early</h4>
+                    <ul class="space-y-2 text-sm" style="color: var(--fg-muted);">
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-[10px] mt-1.5" style="color: var(--teal);"></i> Intern at e-com fulfillment centers (Amazon, Flipkart)</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-[10px] mt-1.5" style="color: var(--teal);"></i> Participate in supply chain case competitions</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-[10px] mt-1.5" style="color: var(--teal);"></i> CSCP (APICS) certification — globally recognized</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-[10px] mt-1.5" style="color: var(--teal);"></i> Join SCOR model training programs</li>
+                        <li class="flex items-start gap-2"><i class="fas fa-check text-[10px] mt-1.5" style="color: var(--teal);"></i> Network: CII Institute of Logistics, CSLA events</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="py-24 px-6">
+        <div class="max-w-4xl mx-auto text-center reveal">
+            <div class="dashboard-panel" style="border-color: rgba(212,160,23,0.3); background: linear-gradient(135deg, var(--card), rgba(212,160,23,0.06));">
+                <div class="text-5xl mb-6" style="color: var(--accent);">
+                    <i class="fas fa-route"></i>
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4" style="font-family: 'Space Grotesk';">
+                    The Supply Chain is Your <span class="glow-text">Career Superhighway</span>
+                </h2>
+                <p class="text-base leading-relaxed mb-8 max-w-xl mx-auto" style="color: var(--fg-muted);">
+                    India is building the world's most ambitious logistics infrastructure. ₹111 lakh crore in investment. 22 million jobs. A 3.5 million talent deficit. The question isn't whether logistics is lucrative — it's whether you'll be part of it or watch from the sidelines.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="#market" class="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-semibold text-sm transition-all hover:scale-105" style="background: var(--accent); color: var(--bg);">
+                        Re-Explore the Data <i class="fas fa-arrow-up text-xs"></i>
+                    </a>
+                    <button onclick="shareArticle()" class="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-semibold text-sm border transition-all hover:scale-105" style="border-color: var(--border); color: var(--fg-muted);">
+                        <i class="fas fa-share-nodes text-xs"></i> Share This Article
+                    </button>
+                </div>
+                <div id="shareToast" class="mt-4 text-sm font-medium hidden" style="color: var(--teal);">
+                    <i class="fas fa-check-circle mr-1"></i> Link copied to clipboard!
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t py-10 px-6" style="border-color: var(--border);">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="text-xs" style="color: var(--fg-muted);">
+                Data sources: National Logistics Policy 2022, PM GatiShakti, World Bank LPI, Naukri Job Speak Report 2024, EY India Logistics Report, RedSeer Consulting, IBEF, CARE Ratings.
+            </div>
+            <div class="text-xs" style="color: var(--fg-muted);">
+                Logistics Insights 2025 — Built for future supply chain leaders
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+<script>
+    // ============================================
+    // Chart.js Global Configuration
+    // ============================================
+    Chart.defaults.color = '#8fa88a';
+    Chart.defaults.borderColor = 'rgba(42, 58, 38, 0.6)';
+    Chart.defaults.font.family = "'DM Sans', sans-serif";
+    Chart.defaults.font.size = 12;
+    Chart.defaults.plugins.legend.labels.usePointStyle = true;
+    Chart.defaults.plugins.legend.labels.pointStyleWidth = 10;
+    Chart.defaults.plugins.legend.labels.padding = 16;
+
+    // ============================================
+    // Chart 1: Market Size Trajectory
+    // ============================================
+    const marketCtx = document.getElementById('marketChart').getContext('2d');
+    const marketGradient = marketCtx.createLinearGradient(0, 0, 0, 280);
+    marketGradient.addColorStop(0, 'rgba(212, 160, 23, 0.25)');
+    marketGradient.addColorStop(1, 'rgba(212, 160, 23, 0.0)');
+
+    new Chart(marketCtx, {
+        type: 'line',
+        data: {
+            labels: ['2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025E', '2026E', '2027E', '2028E', '2029E', '2030E'],
+            datasets: [{
+                label: 'Market Size ($B)',
+                data: [160, 175, 165, 190, 215, 232, 250, 280, 315, 355, 400, 450, 500],
+                borderColor: '#d4a017',
+                backgroundColor: marketGradient,
+                fill: true,
+                tension: 0.4,
+                pointRadius: 3,
+                pointHoverRadius: 6,
+                pointBackgroundColor: '#d4a017',
+                pointBorderColor: '#0c0f0a',
+                pointBorderWidth: 2,
+                borderWidth: 2.5
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    backgroundColor: '#1a2218',
+                    borderColor: '#2a3a26',
+                    borderWidth: 1,
+                    titleColor: '#e8efe5',
+                    bodyColor: '#d4a017',
+                    bodyFont: { weight: 'bold', size: 14 },
+                    padding: 12,
+                    callbacks: {
+                        label: ctx => `$${ctx.parsed.y}B`
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: false,
+                    min: 100,
+                    grid: { color: 'rgba(42, 58, 38, 0.3)' },
+                    ticks: { callback: v => `$${v}B` }
+                },
+                x: {
+                    grid: { display: false }
+                }
+            }
+        }
+    });
+
+    // ============================================
+    // Chart 2: Revenue by Segment (Doughnut)
+    // ============================================
+    new Chart(document.getElementById('segmentChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Road Freight', 'Warehousing', 'Third-Party Logistics', 'Rail Freight', 'Air Freight', 'Ports/Shipping', 'Courier/Express'],
+            datasets: [{
+                data: [85, 42, 38, 28, 18, 22, 17],
+                backgroundColor: [
+                    '#d4a017',
+                    '#2ec4a2',
+                    '#e8944a',
+                    '#6ea8d9',
+                    '#e85d4a',
+                    '#c9a0dc',
+                    '#7ab87a'
+                ],
+                borderColor: '#1a2218',
+                borderWidth: 3,
+                hoverOffset: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '60%',
+            plugins: {
+                legend: {
+                    position: 'right',
+                    labels: { padding: 10, font: { size: 11 } }
+                },
+                tooltip: {
+                    backgroundColor: '#1a2218',
+                    borderColor: '#2a3a26',
+                    borderWidth: 1,
+                    titleColor: '#e8efe5',
+                    bodyColor: '#d4a017',
+                    bodyFont: { weight: 'bold' },
+                    padding: 12,
+                    callbacks: {
+                        label: ctx => ` ${ctx.label}: $${ctx.parsed}B`
+                    }
+                }
+            }
+        }
+    });
+
+    // ============================================
+    // Chart 3: Salary Comparison (Horizontal Bar)
+    // ============================================
+    new Chart(document.getElementById('salaryChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Logistics Tech Eng.', 'Supply Chain Analyst', 'Procurement Lead', 'Software Engineer', 'Banking PO', 'Civil Engineer', 'Last-Mile Ops Mgr.', 'Data Analyst'],
+            datasets: [{
+                label: 'Avg CTC (LPA)',
+                data: [22, 16, 15, 14, 11, 9, 13, 12],
+                backgroundColor: [
+                    '#d4a017',
+                    '#d4a017',
+                    '#d4a017',
+                    '#5a6e57',
+                    '#5a6e57',
+                    '#5a6e57',
+                    '#2ec4a2',
+                    '#5a6e57'
+                ],
+                borderRadius: 6,
+                borderSkipped: false,
+                barThickness: 22
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    backgroundColor: '#1a2218',
+                    borderColor: '#2a3a26',
+                    borderWidth: 1,
+                    bodyColor: '#d4a017',
+                    bodyFont: { weight: 'bold' },
+                    padding: 12,
+                    callbacks: {
+                        label: ctx => `₹${ctx.parsed.x} LPA`
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    grid: { color: 'rgba(42, 58, 38, 0.3)' },
+                    ticks: { callback: v => `₹${v}L` }
+                },
+                y: {
+                    grid: { display: false },
+                    ticks: { font: { size: 11 } }
+                }
+            }
+        }
+    });
+
+    // ============================================
+    // Chart 4: Skill Demand Radar
+    // ============================================
+    new Chart(document.getElementById('skillChart'), {
+        type: 'radar',
+        data: {
+            labels: ['Data Analysis', 'Process Optimization', 'Tech Savviness', 'Negotiation', 'Project Mgmt', 'Domain Knowledge', 'Leadership', 'Communication'],
+            datasets: [
+                {
+                    label: 'Logistics Employers',
+                    data: [92, 88, 85, 78, 82, 95, 75, 80],
+                    backgroundColor: 'rgba(212, 160, 23, 0.15)',
+                    borderColor: '#d4a017',
+                    borderWidth: 2,
+                    pointBackgroundColor: '#d4a017',
+                    pointBorderColor: '#0c0f0a',
+                    pointBorderWidth: 2,
+                    pointRadius: 4
+                },
+                {
+                    label: 'IT Employers',
+                    data: [95, 60, 95, 45, 70, 40, 65, 70],
+                    backgroundColor: 'rgba(46, 196, 162, 0.1)',
+                    borderColor: '#2ec4a2',
+                    borderWidth: 2,
+                    pointBackgroundColor: '#2ec4a2',
+                    pointBorderColor: '#0c0f0a',
+                    pointBorderWidth: 2,
+                    pointRadius: 4
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: { padding: 16, font: { size: 11 } }
+                }
+            },
+            scales: {
+                r: {
+                    beginAtZero: true,
+                    max: 100,
+                    ticks: { stepSize: 25, display: false },
+                    grid: { color: 'rgba(42, 58, 38, 0.4)' },
+                    angleLines: { color: 'rgba(42, 58, 38, 0.4)' },
+                    pointLabels: { font: { size: 10 }, color: '#8fa88a' }
+                }
+            }
+        }
+    });
+
+    // ============================================
+    // Chart 5: Salary Growth Over Career
+    // ============================================
+    const salaryGrowthCtx = document.getElementById('salaryGrowthChart').getContext('2d');
+    const logGrad = salaryGrowthCtx.createLinearGradient(0, 0, 0, 300);
+    logGrad.addColorStop(0, 'rgba(212, 160, 23, 0.2)');
+    logGrad.addColorStop(1, 'rgba(212, 160, 23, 0.0)');
+
+    const techGrad = salaryGrowthCtx.createLinearGradient(0, 0, 0, 300);
+    techGrad.addColorStop(0, 'rgba(46, 196, 162, 0.15)');
+    techGrad.addColorStop(1, 'rgba(46, 196, 162, 0.0)');
+
+    new Chart(salaryGrowthCtx, {
+        type: 'line',
+        data: {
+            labels: ['Fresher', '2 Yrs', '5 Yrs', '8 Yrs', '12 Yrs', '15 Yrs', '20 Yrs'],
+            datasets: [
+                {
+                    label: 'Logistics & Supply Chain',
+                    data: [5, 8, 16, 25, 35, 42, 50],
+                    borderColor: '#d4a017',
+                    backgroundColor: logGrad,
+                    fill: true,
+                    tension: 0.4,
+                    pointRadius: 4,
+                    pointHoverRadius: 7,
+                    pointBackgroundColor: '#d4a017',
+                    pointBorderColor: '#0c0f0a',
+                    pointBorderWidth: 2,
+                    borderWidth: 2.5
+                },
+                {
+                    label: 'IT / Software',
+                    data: [6, 10, 14, 18, 24, 30, 38],
+                    borderColor: '#2ec4a2',
+                    backgroundColor: techGrad,
+                    fill: true,
+                    tension: 0.4,
+                    pointRadius: 4,
+                    pointHoverRadius: 7,
+                    pointBackgroundColor: '#2ec4a2',
+                    pointBorderColor: '#0c0f0a',
+                    pointBorderWidth: 2,
+                    borderWidth: 2.5
+                },
+                {
+                    label: 'BFSI / Banking',
+                    data: [5, 7, 11, 15, 20, 25, 32],
+                    borderColor: '#e8944a',
+                    backgroundColor: 'transparent',
+                    fill: false,
+                    tension: 0.4,
+                    pointRadius: 4,
+                    pointHoverRadius: 7,
+                    pointBackgroundColor: '#e8944a',
+                    pointBorderColor: '#0c0f0a',
+                    pointBorderWidth: 2,
+                    borderWidth: 2,
+                    borderDash: [6, 4]
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'top',
+                    align: 'end',
+                    labels: { padding: 20, font: { size: 11 } }
+                },
+                tooltip: {
+                    backgroundColor: '#1a2218',
+                    borderColor: '#2a3a26',
+                    borderWidth: 1,
+                    titleColor: '#e8efe5',
+                    bodyFont: { weight: 'bold' },
+                    padding: 12,
+                    callbacks: {
+                        label: ctx => ` ${ctx.dataset.label}: ₹${ctx.parsed.y} LPA`
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: { color: 'rgba(42, 58, 38, 0.3)' },
+                    ticks: { callback: v => `₹${v}L` }
+                },
+                x: { grid: { display: false } }
+            }
+        }
+    });
+
+    // ============================================
+    // Chart 6: Projected Job Creation
+    // ============================================
+    new Chart(document.getElementById('jobCreationChart'), {
+        type: 'bar',
+        data: {
+            labels: ['E-com / Quick Commerce', 'Warehousing & Fulfillment', 'Logistics Tech / SaaS', 'Cold Chain', 'Drone & Autonomous', 'Green Logistics', 'Freight Forwarding', 'Last-Mile Delivery'],
+            datasets: [{
+                label: 'New Jobs (Thousands)',
+                data: [1200, 800, 450, 350, 300, 280, 220, 900],
+                backgroundColor: [
+                    '#d4a017',
+                    '#2ec4a2',
+                    '#e85d4a',
+                    '#6ea8d9',
+                    '#c9a0dc',
+                    '#7ab87a',
+                    '#e8944a',
+                    '#d4a017'
+                ],
+                borderRadius: 8,
+                borderSkipped: false,
+                barThickness: 36
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    backgroundColor: '#1a2218',
+                    borderColor: '#2a3a26',
+                    borderWidth: 1,
+                    bodyColor: '#d4a017',
+                    bodyFont: { weight: 'bold' },
+                    padding: 12,
+                    callbacks: {
+                        label: ctx => `${ctx.parsed.y.toLocaleString()}K new jobs`
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: { color: 'rgba(42, 58, 38, 0.3)' },
+                    ticks: { callback: v => `${v / 1000}M` }
+                },
+                x: {
+                    grid: { display: false },
+                    ticks: { font: { size: 10 }, maxRotation: 45 }
+                }
+            }
+        }
+    });
+
+    // ============================================
+    // Animated Counters
+    // ============================================
+    function animateCounter(el) {
+        const target = parseInt(el.dataset.target);
+        const suffix = el.dataset.suffix || '';
+        const duration = 2000;
+        const start = performance.now();
+
+        function update(now) {
+            const elapsed = now - start;
+            const progress = Math.min(elapsed / duration, 1);
+            // Ease out cubic
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const current = Math.round(eased * target);
+            el.textContent = (suffix.startsWith('$') ? '$' : '') + current + suffix.replace('$', '');
+            if (progress < 1) requestAnimationFrame(update);
+        }
+        requestAnimationFrame(update);
+    }
+
+    // ============================================
+    // Progress Bars Animation
+    // ============================================
+    function animateProgressBars() {
+        document.querySelectorAll('.progress-bar-fill').forEach(bar => {
+            const width = bar.dataset.width;
+            bar.style.width = width;
+        });
+    }
+
+    // ============================================
+    // Intersection Observer for Scroll Reveals
+    // ============================================
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+
+                // Animate counters inside this element
+                entry.target.querySelectorAll('.counter-value').forEach(c => {
+                    if (!c.dataset.animated) {
+                        c.dataset.animated = 'true';
+                        animateCounter(c);
+                    }
+                });
+
+                // Animate progress bars inside this element
+                if (entry.target.id === 'investmentBars' || entry.target.querySelector('#investmentBars')) {
+                    animateProgressBars();
+                }
+            }
+        });
+    }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Also observe the investment bars parent
+    const invBars = document.getElementById('investmentBars');
+    if (invBars) {
+        const barObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateProgressBars();
+                    barObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+        barObserver.observe(invBars);
+    }
+
+    // Animate hero counters immediately
+    document.querySelectorAll('header .counter-value').forEach(c => {
+        setTimeout(() => animateCounter(c), 500);
+    });
+
+    // ============================================
+    // Share button
+    // ============================================
+    function shareArticle() {
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                const toast = document.getElementById('shareToast');
+                toast.classList.remove('hidden');
+                setTimeout(() => toast.classList.add('hidden'), 3000);
+            });
+        }
+    }
+
+    // ============================================
+    // Smooth scroll for nav links
+    // ============================================
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener('click', e => {
+            e.preventDefault();
+            const target = document.querySelector(link.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
